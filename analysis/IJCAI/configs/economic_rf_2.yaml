@@ -1,0 +1,140 @@
+# config.yaml
+
+env:
+  _convert_: partial
+
+  assets_types:
+    - "network"
+
+  render_mode: human
+
+  case_study:
+    _target_: hydra.utils.get_object
+    path: maat.world.ExperimentLocation.IndreBy
+
+  event_types:
+    - _target_: hydra.utils.get_object
+      path: maat.events.EventType.RAINFALL
+
+  event_properties:
+    preload_to_memory: true
+    sampling_scheme: 
+      _target_: hydra.utils.get_object
+      path: maat.events.RainfallSampling.KLIMAATLAS
+    events_disk_location: "hdf5/resampled_10m"
+    custom_intensity_array: []
+    custom_array_add_noise: false
+    deterministic_intensity: 80
+    klimaatlas_rcp: "RCP4.5"
+
+  episode_time_steps: 77
+
+  periods_per_time_step: 1
+
+  transport_network_type:
+    _target_: hydra.utils.get_object
+    path: maat.transport.TransportNetworkType.FULL
+
+  transport_modes:
+    - _target_: hydra.utils.get_object
+      path: maat.transport.TransportMode.CAR
+    - _target_: hydra.utils.get_object
+      path: maat.transport.TransportMode.BICYCLE
+    - _target_: hydra.utils.get_object
+      path: maat.transport.TransportMode.ON_FOOT
+
+  transport_pois_in_accessibility:     
+    FGT_gravity:
+      - "electricity_fgt"
+      - "hospitals_fgt"
+      - "doctors_fgt"
+      - "police_fgt"
+      - "emergency_services_fgt"
+      - "education_fgt"
+
+  fgt_parameters:
+      gravity:
+        z: 0.65
+        alpha: 1
+
+  rl_reward_components:
+    - _target_: maat.reward.RewardComponent
+      beta: -1.0
+      name:
+        _target_: hydra.utils.get_object
+        path: maat.reward.RewardComponentName.ImpactTransportDirectInfrastructure
+      scaling_alpha: 1e-8
+    - _target_: maat.reward.RewardComponent
+      beta: -1.0
+      name:
+        _target_: hydra.utils.get_object
+        path: maat.reward.RewardComponentName.ImpactTransportIndirectDelays
+      scaling_alpha: 1e-8
+    - _target_: maat.reward.RewardComponent
+      beta: -1.0
+      name:
+        _target_: hydra.utils.get_object
+        path: maat.reward.RewardComponentName.ImpactTransportIndirectNoTravel
+      scaling_alpha: 1e-8
+    - _target_: maat.reward.RewardComponent
+      beta: -1.0
+      name:
+        _target_: hydra.utils.get_object
+        path: maat.reward.RewardComponentName.ActionsDirectCost
+      scaling_alpha: 1e-8
+    - _target_: maat.reward.RewardComponent
+      beta: -1.0
+      name:
+        _target_: hydra.utils.get_object
+        path: maat.reward.RewardComponentName.ActionsMaintenanceCost
+      scaling_alpha: 1e-8
+
+  rl_actions:
+    - _target_: hydra.utils.get_object
+      path: maat.actions.DoNothing
+    - _target_: hydra.utils.get_object
+      path: maat.actions.BioretentionPlanters
+    - _target_: hydra.utils.get_object
+      path: maat.actions.Soakaway
+    - _target_: hydra.utils.get_object
+      path: maat.actions.StorageTank
+    - _target_: hydra.utils.get_object
+      path: maat.actions.PermeablePavements_PorousAsphalt
+    - _target_: hydra.utils.get_object
+      path: maat.actions.PermeablePavements_PerviousConcrete
+    - _target_: hydra.utils.get_object
+      path: maat.actions.PermeablePavements_PICP
+    - _target_: hydra.utils.get_object
+      path: maat.actions.PermeablePavements_GridPavers
+    
+  use_gp_surrogate: false
+
+
+training:
+  # Environment parameters
+  env_starting_index: 100
+  env_total_number_environments: 10
+  
+  # Training parameters
+  total_timesteps: 4500000
+  
+  # MaskablePPO parameters
+  verbose: 2
+  device: "cpu"
+  n_steps: 1024
+  n_epochs: 10
+  batch_size: 64
+  ent_coef: 0.01
+  target_kl: 0.2
+  tensorboard_log: "./ppo_tensorboard"
+
+  # Continue training
+  continue_training: false
+  continued_training_name: "continued"
+  
+
+wandb:
+  entity: "s184985-danmarks-tekniske-universitet-dtu"
+  project: "maat_end2end"
+  name: "economic_rf_2"
+  config_log: true

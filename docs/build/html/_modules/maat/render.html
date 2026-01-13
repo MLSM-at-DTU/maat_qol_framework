@@ -1,0 +1,916 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
+
+    <link rel="shortcut icon" href="../../_static/icon.png"/><!-- Generated with Sphinx 8.2.3 and Furo 2024.08.06 -->
+        <title>maat.render - MA&#39;AT</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=354aac6f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=302659d7" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">MA'AT</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  
+  <span class="sidebar-brand-text">MA'AT</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/orgs/MLSM-at-DTU/teams/maat/repositories">GitHub Repositories</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://mlsm.man.dtu.dk">ITS/MLSM</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/introduction.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/get_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../guide/install_sophia.html">Running MA'AT on Sophia</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../maat/maat.html"> Python Modules</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of  Python Modules</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.config.html">maat.config module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.world.html">maat.world module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.render.html">maat.render module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.events.html">maat.events module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.transport.html">maat.transport module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.impacts_transport.html">maat.impacts_transport module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.actions.html">maat.actions module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.quality_of_life.html">maat.quality_of_life module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../maat/maat.reward.html">maat.reward module</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/1_start_maat.html">Starting a MA'AT environment</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/2_maat_full_episode.html">Running a simulation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/3_main_rl.html">Reinforcement learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/4_new_action.html">Designing a new action</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/5_coastal_esbjerg.html">Simulating storsurges</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/6_new_new.html">New new</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Miscellaneous</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/AUTHORS.html">List of Authors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../misc/publications.html">Publications</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for maat.render</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!python</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">MAAT environment rendering module. It contains rendering functions for the world environment.</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="c1"># General imports</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">branca.colormap</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">cm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">folium</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformer</span>
+
+<span class="c1"># Local imports</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">maat.transport</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">transport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">maat.config</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+
+<div class="viewcode-block" id="Render">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Render</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A class to handle rendering of the world environment.</span>
+<span class="sd">    This class is responsible for visualizing the state of the world.</span>
+<span class="sd">    </span>
+<span class="sd">    Attributes:</span>
+<span class="sd">        world (world.BasicEnvironment): The world environment to render.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+<div class="viewcode-block" id="Render.__init__">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> 
+            <span class="n">world</span><span class="p">:</span> <span class="s2">&quot;world.BasicEnvironment&quot;</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initialize a Render object.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            world (world.BasicEnvironment): The world environment to render.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">world</span> <span class="o">=</span> <span class="n">world</span></div>
+
+
+<div class="viewcode-block" id="Render.render_ansi">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_ansi">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_ansi</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Renders the current state as text, suitable for console output.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">observation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">_get_obs</span><span class="p">()</span>
+        <span class="n">info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">_get_info</span><span class="p">()</span>
+
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;#&quot;</span><span class="p">,</span> <span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">76</span><span class="p">,</span> <span class="s2">&quot;#&quot;</span><span class="p">)</span>
+        <span class="n">ordered_dict</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ordered_dict</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Render.render_transport_direct_infrastructure">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_transport_direct_infrastructure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_transport_direct_infrastructure</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot direct infrastructure impacts per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the direct infrastructure impacts on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the direct infrastructure impacts rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+            <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+            <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="s2">&quot;transport_direct_infrastructure&quot;</span><span class="p">],</span>
+            <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+            <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+            <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Transport_Direct_InfrasTructure&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Transport_Direct_Infrastructure&quot;</span><span class="p">,</span>
+            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+    
+<div class="viewcode-block" id="Render.render_transport_travel_delays">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_transport_travel_delays">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_transport_travel_delays</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot indirect impacts of travel delays per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the travel delays on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the travel delays rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+            <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+            <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="s2">&quot;transport_indirect_delays&quot;</span><span class="p">],</span>
+            <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+            <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+            <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Transport_Indirect_Delays&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Transport_Indirect_Delays&quot;</span><span class="p">,</span>
+            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_transport_no_travel">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_transport_no_travel">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_transport_no_travel</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot indirect impacts of not traveling per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the no travel impacts on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the no travel impacts rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+            <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+            <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="s2">&quot;transport_indirect_notravel&quot;</span><span class="p">],</span>
+            <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+            <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+            <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Transport_Indirect_NoTravel&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Transport_Indirect_NoTravel&quot;</span><span class="p">,</span>
+            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+    
+<div class="viewcode-block" id="Render.render_action_direct_cost">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_action_direct_cost">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_action_direct_cost</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot action direct costs per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the action direct costs on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the action direct costs rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+            <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+            <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="s2">&quot;actions_direct_cost&quot;</span><span class="p">],</span>
+            <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+            <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+            <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Actions_Direct_Cost&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Actions_Direct_Cost&quot;</span><span class="p">,</span>
+            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+    
+<div class="viewcode-block" id="Render.render_action_maintenance_cost">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_action_maintenance_cost">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_action_maintenance_cost</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot action maintenance costs per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the action maintenance costs on.</span>
+<span class="sd">            </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the action maintenance costs rendered.</span>
+<span class="sd">            &quot;&quot;&quot;</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+            <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+            <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="s2">&quot;actions_maintenance_cost&quot;</span><span class="p">],</span>
+            <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+            <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+            <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+            <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+            <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Actions_Maintenance_Cost&quot;</span><span class="p">,</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Actions_Maintenance_Cost&quot;</span><span class="p">,</span>
+            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_transport_networks">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_transport_networks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_transport_networks</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot the transport network for all transport modes.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the transport networks on.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the transport networks rendered.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the transport network type is not :attr:`transport.TransportNetworkType.FULL`.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">for</span> <span class="n">transport_mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_modes</span><span class="p">:</span>
+
+            <span class="c1"># Create a feature group for the network</span>
+            <span class="n">network_layer</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">FeatureGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;_Network&quot;</span><span class="p">,</span> 
+                                                <span class="n">legend_name</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot; Transport Network&quot;</span><span class="p">,</span>
+                                                <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            
+            <span class="c1"># Draw TAZ</span>
+            <span class="k">for</span> <span class="n">zone</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz_zones_ids</span><span class="p">:</span>
+                <span class="n">folium</span><span class="o">.</span><span class="n">GeoJson</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[</span><span class="s1">&#39;zoneid&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">zone</span><span class="p">][</span><span class="s1">&#39;geometry&#39;</span><span class="p">],</span>
+                    <span class="n">opacity</span><span class="o">=</span><span class="mf">.2</span><span class="p">,</span>
+                    <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">.1</span><span class="p">,</span>
+                    <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">network_layer</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_network_type</span> <span class="o">==</span> <span class="n">transport</span><span class="o">.</span><span class="n">TransportNetworkType</span><span class="o">.</span><span class="n">SIMPLIFIED</span><span class="p">:</span>
+                <span class="c1">#raise ValueError(&quot;Network plot not implemented for simplified network.&quot;)</span>
+                <span class="k">pass</span>
+
+            <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_network_type</span> <span class="o">==</span> <span class="n">transport</span><span class="o">.</span><span class="n">TransportNetworkType</span><span class="o">.</span><span class="n">FULL</span><span class="p">:</span>
+                <span class="c1"># Get colormap</span>
+                <span class="n">cmap</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">colormaps</span><span class="p">[</span><span class="s2">&quot;Wistia&quot;</span><span class="p">]</span>
+
+                <span class="c1"># Get transport network</span>
+                <span class="n">transport_network</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">model_transp</span><span class="o">.</span><span class="n">transport_network</span>
+
+                <span class="c1"># Extract node coordinates</span>
+                <span class="n">node_coords</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="o">.</span><span class="n">index</span><span class="p">:</span> <span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s1">&#39;geometry_4326&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">[</span><span class="s1">&#39;geometry_4326&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">transport_network</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)]</span><span class="o">.</span><span class="n">vs</span><span class="p">}</span>
+
+                <span class="c1"># Extract edges</span>
+                <span class="n">edges</span> <span class="o">=</span> <span class="p">[(</span><span class="n">e</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;travel_time&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;travel_time_baseline&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;water_depth&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;water_depth_modifier&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;length&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;speed_kph&quot;</span><span class="p">],</span> <span class="n">e</span><span class="p">[</span><span class="s2">&quot;region_id&quot;</span><span class="p">])</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">transport_network</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)]</span><span class="o">.</span><span class="n">es</span><span class="p">]</span>
+
+                <span class="c1"># Add edges to the folium map</span>
+                <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+                    <span class="n">perc_diff</span> <span class="o">=</span> <span class="p">((</span><span class="n">edge</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">edge</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="o">/</span> <span class="n">edge</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span> <span class="o">*</span> <span class="mi">100</span>
+                    <span class="n">color</span> <span class="o">=</span> <span class="s2">&quot;red&quot;</span> <span class="k">if</span> <span class="n">perc_diff</span> <span class="o">==</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span> <span class="k">else</span> <span class="s2">&quot;black&quot;</span> <span class="k">if</span> <span class="n">perc_diff</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">rgb2hex</span><span class="p">(</span><span class="n">cmap</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">perc_diff</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="o">/</span> <span class="mi">200</span><span class="p">)</span> <span class="o">*</span> <span class="mi">255</span><span class="p">))</span>
+
+                    <span class="n">folium</span><span class="o">.</span><span class="n">PolyLine</span><span class="p">(</span>
+                        <span class="n">locations</span><span class="o">=</span><span class="p">[</span><span class="n">node_coords</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">0</span><span class="p">]][::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">node_coords</span><span class="p">[</span><span class="n">edge</span><span class="p">[</span><span class="mi">1</span><span class="p">]][::</span><span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+                        <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                        <span class="n">weight</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+                        <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+                        <span class="n">popup</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Time: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> s&lt;br&gt;&quot;</span> <span class="o">+</span>
+                               <span class="sa">f</span><span class="s2">&quot;Time_base: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="si">}</span><span class="s2"> s&lt;br&gt;&quot;</span> <span class="o">+</span>
+                               <span class="sa">f</span><span class="s2">&quot;%: </span><span class="si">{</span><span class="n">perc_diff</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span> <span class="o">+</span> 
+                               <span class="sa">f</span><span class="s2">&quot;Depth: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span> <span class="o">+</span> 
+                               <span class="sa">f</span><span class="s2">&quot;Modifier: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span> <span class="o">+</span> 
+                               <span class="sa">f</span><span class="s2">&quot;Length: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span> <span class="o">+</span>
+                               <span class="sa">f</span><span class="s2">&quot;Speed: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span> <span class="o">+</span>
+                               <span class="sa">f</span><span class="s2">&quot;Region: </span><span class="si">{</span><span class="n">edge</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&lt;br&gt;&quot;</span>
+                    <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">network_layer</span><span class="p">)</span>
+
+                <span class="c1"># Add nodes to the folium map</span>
+                <span class="k">for</span> <span class="n">node</span><span class="p">,</span> <span class="n">coord</span> <span class="ow">in</span> <span class="n">node_coords</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="n">folium</span><span class="o">.</span><span class="n">CircleMarker</span><span class="p">(</span>
+                        <span class="n">location</span><span class="o">=</span><span class="n">coord</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                        <span class="n">radius</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                        <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span>
+                        <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">fill_color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span>
+                        <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">.01</span>
+                    <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">network_layer</span><span class="p">)</span>
+
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Transport network type rendering not defined.&quot;</span><span class="p">)</span>
+
+            <span class="n">network_layer</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_quality_of_life_index">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_quality_of_life_index">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_quality_of_life_index</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">,</span>
+            <span class="n">standardized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot quality of life index per zone.</span>
+<span class="sd">        </span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the quality of life index on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the quality of life index rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="c1"># Create a colormap for the quality of life</span>
+        <span class="k">if</span> <span class="n">standardized</span><span class="p">:</span>
+            <span class="n">colormap</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">RdYlGn_09</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Assuming the index is between 0 and 5</span>
+            <span class="n">colormap</span> <span class="o">=</span> <span class="n">cm</span><span class="o">.</span><span class="n">linear</span><span class="o">.</span><span class="n">RdYlGn_09</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+        <span class="n">colormap</span><span class="o">.</span><span class="n">caption</span> <span class="o">=</span> <span class="s2">&quot;Quality of Life Index&quot;</span>
+        <span class="n">colormap</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">transport_mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_modes</span><span class="p">:</span>
+            <span class="n">var</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;qol_index_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+
+            <span class="c1"># Create a layer to hold the mode&#39;s quality of life</span>
+            <span class="n">qol_layer</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">FeatureGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;QualityOfLife_</span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> 
+                                            <span class="n">legend_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Quality of Life: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">transport_mode</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                                            <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            
+            <span class="c1"># Add the polygons to the map</span>
+            <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="n">var</span><span class="p">])</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">CRS_4326</span><span class="p">)</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+                <span class="n">folium</span><span class="o">.</span><span class="n">GeoJson</span><span class="p">(</span>
+                    <span class="n">row</span><span class="p">[</span><span class="s1">&#39;geometry&#39;</span><span class="p">],</span>
+                    <span class="n">style_function</span><span class="o">=</span><span class="k">lambda</span> <span class="n">feature</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colormap</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">var</span><span class="p">]):</span> <span class="p">{</span>
+                        <span class="s1">&#39;fillColor&#39;</span><span class="p">:</span> <span class="n">color</span><span class="p">,</span>
+                        <span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="n">color</span><span class="p">,</span>
+                        <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                        <span class="s1">&#39;fillOpacity&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span>
+                        <span class="s1">&#39;line_opacity&#39;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span>
+                        <span class="s1">&#39;highlight&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+                        <span class="s1">&#39;show&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                    <span class="p">},</span>
+                    <span class="n">tooltip</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;QOL Index: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">pd</span><span class="o">.</span><span class="n">isna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="n">var</span><span class="p">])</span> <span class="k">else</span> <span class="s2">&quot;No Data&quot;</span>
+                <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">qol_layer</span><span class="p">)</span>
+
+            <span class="n">qol_layer</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_gnn_structure">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_gnn_structure">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_gnn_structure</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot reinforcement learning GNN structure on the map.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the GNN structure on.</span>
+<span class="sd">        </span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the GNN structure rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="c1"># Create layer</span>
+        <span class="n">gnn_layer</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">FeatureGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;RL GNN&quot;</span><span class="p">,</span> 
+                                        <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;RL GNN&quot;</span><span class="p">,</span>
+                                        <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="n">folium</span><span class="o">.</span><span class="n">GeoJson</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[[</span><span class="s1">&#39;zoneid&#39;</span><span class="p">,</span> <span class="s1">&#39;geometry&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="s2">&quot;EPSG:4326&quot;</span><span class="p">),</span>  <span class="c1"># ensure correct CRS</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;TAZ Zones&quot;</span><span class="p">,</span>
+            <span class="n">style_function</span><span class="o">=</span><span class="k">lambda</span> <span class="n">feature</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s1">&#39;fillColor&#39;</span><span class="p">:</span> <span class="s1">&#39;#808080&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;color&#39;</span><span class="p">:</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span>
+                <span class="s1">&#39;weight&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="s1">&#39;fillOpacity&#39;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">,</span>
+            <span class="p">},</span>
+            <span class="n">tooltip</span><span class="o">=</span><span class="n">folium</span><span class="o">.</span><span class="n">GeoJsonTooltip</span><span class="p">(</span><span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">],</span> <span class="n">aliases</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Zone ID:&quot;</span><span class="p">]),</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">gnn_layer</span><span class="p">)</span>
+
+        <span class="c1"># 2. Add zone ID labels at centroid positions</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;centroid_4326&quot;</span><span class="p">]</span>  <span class="c1"># already stored during `define_taz()`</span>
+            <span class="n">folium</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span>
+                <span class="n">location</span><span class="o">=</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">),</span>
+                <span class="n">icon</span><span class="o">=</span><span class="n">folium</span><span class="o">.</span><span class="n">DivIcon</span><span class="p">(</span>
+                    <span class="n">html</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;&quot;&quot;&lt;div style=&quot;font-size:10pt; color:black;&quot;&gt;</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;zoneid&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&lt;/div&gt;&quot;&quot;&quot;</span>
+                <span class="p">),</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">gnn_layer</span><span class="p">)</span>
+
+       
+        <span class="n">edge_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">edge_index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+        
+        <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">dst</span> <span class="ow">in</span> <span class="n">edge_index</span><span class="p">:</span>
+            <span class="n">src_zoneid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz_zones_ids</span><span class="p">[</span><span class="n">src</span><span class="p">]</span>
+            <span class="n">dst_zoneid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz_zones_ids</span><span class="p">[</span><span class="n">dst</span><span class="p">]</span>
+ 
+            <span class="n">src_coord</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">zoneid</span> <span class="o">==</span> <span class="n">src_zoneid</span><span class="p">][</span><span class="s2">&quot;centroid_4326&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">dst_coord</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">zoneid</span> <span class="o">==</span> <span class="n">dst_zoneid</span><span class="p">][</span><span class="s2">&quot;centroid_4326&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    
+            <span class="n">folium</span><span class="o">.</span><span class="n">PolyLine</span><span class="p">(</span>
+                <span class="n">locations</span><span class="o">=</span><span class="p">[(</span><span class="n">src_coord</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">src_coord</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">dst_coord</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dst_coord</span><span class="p">[</span><span class="mi">0</span><span class="p">])],</span>
+                <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+                <span class="n">weight</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">gnn_layer</span><span class="p">)</span>
+
+        <span class="c1"># 6. Add layer to the map   </span>
+        <span class="n">gnn_layer</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">);</span>
+    
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_modifiers">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_modifiers">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_modifiers</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot modifiers on the map.</span>
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the modifiers on.</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the modifiers rendered.</span>
+
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">region_idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">rid</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">rid</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz_zones_ids</span><span class="p">)}</span>
+        <span class="n">num_regions</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz_zones_ids</span><span class="p">)</span>
+        
+        <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_modes</span><span class="p">:</span>
+            <span class="n">edges</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">model_transp</span><span class="o">.</span><span class="n">transport_network</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">mode</span><span class="p">)]</span><span class="o">.</span><span class="n">es</span>
+            <span class="n">reg_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="s2">&quot;region_id&quot;</span><span class="p">])</span>           
+            <span class="n">reg_ids_compact</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vectorize</span><span class="p">(</span><span class="n">region_idx</span><span class="o">.</span><span class="n">get</span><span class="p">)(</span><span class="n">reg_ids</span><span class="p">)</span>
+            <span class="n">zone_modifier</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">num_regions</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">action_set</span><span class="o">.</span><span class="n">types</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+
+            <span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">act_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">action_set</span><span class="o">.</span><span class="n">types</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+                <span class="n">vals</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">edges</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;water_depth_modifier_action_</span><span class="si">{</span><span class="n">act_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">])</span>
+                <span class="n">zone_modifier</span><span class="p">[:,</span> <span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">reg_ids_compact</span><span class="p">,</span>
+                                                                <span class="n">weights</span><span class="o">=</span><span class="n">vals</span><span class="p">,</span>
+                                                                <span class="n">minlength</span><span class="o">=</span><span class="n">num_regions</span><span class="p">)</span>
+            <span class="n">summed_modifiers</span> <span class="o">=</span> <span class="n">zone_modifier</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="c1">#    Store it as a new column in the GeoDataFrame</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">_modifier&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">summed_modifiers</span><span class="o">*-</span><span class="mi">1</span>
+
+            <span class="c1"># 5) Now—just like render_transport_no_travel—call a Choropleth on that column:</span>
+            <span class="n">folium</span><span class="o">.</span><span class="n">Choropleth</span><span class="p">(</span>
+                <span class="n">geo_data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;zoneid&quot;</span><span class="p">),</span>
+                <span class="n">data</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="p">,</span>
+                <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;zoneid&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">_modifier&quot;</span><span class="p">],</span>
+                <span class="n">key_on</span><span class="o">=</span><span class="s2">&quot;feature.id&quot;</span><span class="p">,</span>
+                <span class="n">fill_color</span><span class="o">=</span><span class="s2">&quot;YlOrRd&quot;</span><span class="p">,</span>
+                <span class="n">fill_opacity</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+                <span class="n">line_opacity</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+                <span class="n">highlight</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">legend_name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2"> Modifier&quot;</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Modifier_</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+                <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+   
+<div class="viewcode-block" id="Render.render_event">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_event">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_event</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
+            <span class="n">map_render</span><span class="p">:</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Plot event data on the map.</span>
+
+<span class="sd">        .. attention::</span>
+<span class="sd">            This function is in development and may not work as expected.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            map_render (folium.Map): The folium map to render the event data on.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            folium.Map: The updated folium map with the event data rendered.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="c1"># center = [event_gpd.geometry.y.mean(), event_gpd.geometry.x.mean()]</span>
+        <span class="c1"># m = folium.Map(location=center, zoom_start=12)</span>
+
+        <span class="c1"># # Normalize intensity for opacity scaling</span>
+        <span class="c1"># max_intensity = event_gpd[&#39;intensity&#39;].max()</span>
+        <span class="c1"># for _, row in event_gpd.iterrows():</span>
+        <span class="c1">#     folium.CircleMarker(</span>
+        <span class="c1">#         location=[row.geometry.y, row.geometry.x],</span>
+        <span class="c1">#         radius=2,</span>
+        <span class="c1">#         color=None,</span>
+        <span class="c1">#         fill=True,</span>
+        <span class="c1">#         fill_color=&#39;blue&#39;,</span>
+        <span class="c1">#         fill_opacity=min(row[&#39;intensity&#39;] / max_intensity, 1.0)</span>
+        <span class="c1">#     ).add_to(m)</span>
+
+        <span class="c1"># m</span>
+        <span class="c1"># Create GeoDataFrame from event data so it&#39;s easier to plot</span>
+        <span class="n">event</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">event</span>
+        <span class="n">event</span><span class="o">.</span><span class="n">_set_coords_centroids</span><span class="p">()</span>
+        <span class="n">row_indices</span><span class="p">,</span> <span class="n">col_indices</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">intensity</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()</span>
+        <span class="n">lat</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">centroids</span><span class="o">.</span><span class="n">lat</span><span class="p">[</span><span class="n">col_indices</span><span class="p">]</span>
+        <span class="n">lon</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">centroids</span><span class="o">.</span><span class="n">lon</span><span class="p">[</span><span class="n">col_indices</span><span class="p">]</span>
+        <span class="nb">int</span> <span class="o">=</span> <span class="n">event</span><span class="o">.</span><span class="n">intensity</span><span class="o">.</span><span class="n">data</span>
+
+        <span class="n">event_gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
+            <span class="p">{</span><span class="s1">&#39;intensity&#39;</span><span class="p">:</span> <span class="nb">int</span><span class="p">},</span>
+            <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">),</span>
+            <span class="n">crs</span><span class="o">=</span><span class="n">CRS_25832</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="n">CRS_4326</span><span class="p">)</span>
+
+        <span class="c1"># Clean some of the event_gdf so it is easier to plot</span>
+        <span class="c1"># TODO</span>
+
+
+        <span class="c1"># Create layer</span>
+        <span class="n">event_layer</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">FeatureGroup</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;Events&quot;</span><span class="p">,</span> 
+                                           <span class="n">legend_name</span><span class="o">=</span><span class="s2">&quot;Events&quot;</span><span class="p">,</span>
+                                           <span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        
+        <span class="c1"># Normalize intensity for opacity scaling</span>
+        <span class="n">max_intensity</span> <span class="o">=</span> <span class="n">event_gdf</span><span class="p">[</span><span class="s1">&#39;intensity&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">event_gdf</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+            <span class="n">folium</span><span class="o">.</span><span class="n">CircleMarker</span><span class="p">(</span>
+                <span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">x</span><span class="p">],</span>
+                <span class="n">radius</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                <span class="n">fill_color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span>
+                <span class="n">fill_opacity</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;intensity&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">max_intensity</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+            <span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">event_layer</span><span class="p">)</span>
+
+        <span class="c1"># Add layer to the map</span>
+        <span class="n">event_layer</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">);</span>
+
+        <span class="k">return</span> <span class="n">map_render</span></div>
+
+
+<div class="viewcode-block" id="Render.render_human">
+<a class="viewcode-back" href="../../maat/maat.render.html#maat.render.Render.render_human">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">render_human</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Renders the current environment state as an image/map, suitable for human viewing.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="c1"># from EPSG:4326 (WGS84) to EPSG:3857 (Web Mercator)</span>
+        <span class="n">transformer</span> <span class="o">=</span> <span class="n">Transformer</span><span class="o">.</span><span class="n">from_crs</span><span class="p">(</span><span class="n">CRS_25832</span><span class="p">,</span> <span class="n">CRS_4326</span><span class="p">,</span> <span class="n">always_xy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">point</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">taz</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">unary_union</span><span class="o">.</span><span class="n">centroid</span><span class="p">)</span>
+        <span class="n">center_map</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">transformer</span><span class="o">.</span><span class="n">transform</span><span class="p">,</span> <span class="n">point</span><span class="p">)</span>
+        <span class="n">map_render</span> <span class="o">=</span> <span class="n">folium</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="n">center_map</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">center_map</span><span class="o">.</span><span class="n">x</span><span class="p">],</span> <span class="n">zoom_start</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+
+        <span class="c1"># Add layers of actions</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_action_direct_cost</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_action_maintenance_cost</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="c1"># Add layers of transport networks</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_transport_networks</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="c1"># Add layers of trips impacts</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_include_routing</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render_transport_direct_infrastructure</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render_transport_travel_delays</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render_transport_no_travel</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+        
+        <span class="c1"># Add layers of wellbeing, quality of life, and aceessibility</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">transport_include_accessibility</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">render_quality_of_life_index</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+       
+        <span class="c1"># Add GNN structure</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_gnn_structure</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="c1"># Add modifiers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">render_modifiers</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="c1"># Add base layers and controls</span>
+        <span class="n">folium</span><span class="o">.</span><span class="n">TileLayer</span><span class="p">(</span><span class="s1">&#39;cartodbpositron&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+        <span class="n">folium</span><span class="o">.</span><span class="n">LayerControl</span><span class="p">(</span><span class="n">collapsed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">add_to</span><span class="p">(</span><span class="n">map_render</span><span class="p">)</span>
+
+        <span class="c1"># Display the map</span>
+        <span class="k">return</span> <span class="n">map_render</span></div>
+</div>
+
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, DTU
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=2709fde1"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=5fa4622c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,39 @@
+
+# CHECKPOINTS
+# ================================================ #
+ckpt/ 
+ckpt_/
+
+# DATA
+# ================================================ #
+data
+*/data
+e2e_experiments/preprocess_data
+
+# OUTPUTS
+# ================================================ #
+*/outputs
+
+# OTHER SCRIPTS
+# ================================================ #
+baselines_caro.ipynb
+
+test.py 
+test.ipynb
+train_gcn.py 
+train_mlp_dummy_copy.py 
+
+ppo.py
+sac.py
+
+
+# TRAINING ARTIFACTS
+# ================================================ #
+tensorboard/
+cache/
+osm/*.pkl
+wandb/
+wandb_/
+ppo_tensorboard/
+ppo_tensorboard_/
+rollouts/

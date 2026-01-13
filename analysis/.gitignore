@@ -1,0 +1,9 @@
+
+# ANALYSIS
+# ================================================ #
+*/*.csv
+**/data/
+**/outputs/
+**/cache/
+
+Copenhagen/cache
