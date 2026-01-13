@@ -17,7 +17,7 @@ This project implements environment models, impacts, and reinforcement-learning 
 
 - The MAAT environment and modules (`maat/`) for actions, world dynamics, impacts, transport and rendering.
 - Example analysis notebooks and experiment configs under `analysis/` (including IJCAI analyses).
-- Documentation sources in `docs/` and build artifacts in `docs/build/`.
+- Documentation sources in `docs/` and build artifacts in `docs/build/`. \[Removed in this repository version to keep anonimity\]
 - External performance-critical code in `external_packages/` (C/Cython components).
 - Example reinforcement learning scripts and HPC test in `reinforcement_learning/`.
 
@@ -27,7 +27,7 @@ The repository is intended for researchers and practitioners who want to reprodu
 
 - `maat/` — core environment implementation (Python modules)
 - `analysis/` — Jupyter notebooks and analysis pipelines (e.g. `analysis/IJCAI/`)
-- `docs/` — Sphinx documentation and build scripts
+- `docs/` — Sphinx documentation and build scripts \[Removed in this repository version to keep anonimity\]
 - `external_packages/` — third-party or locally-built C/Cython extensions
 - `reinforcement_learning/` — example training scripts and HPC configs
 - `requirements/` — environment specification files
@@ -80,10 +80,10 @@ These notebooks expect paths and configuration variables to be set in their top 
 
 This project includes a `LICENSE` file at the repository root.
 
-Primary authors and contributors are listed in `AUTHORS.md`.
+Primary authors and contributors are listed in `AUTHORS.md`. \[Removed in this repository version to keep anonimity\]
 
 ## Contact & Citation
 
-If you use this work in research, please cite the related paper or contact the authors via the details in `AUTHORS.md`.
+If you use this work in research, please cite the related paper or contact the authors via the details in `AUTHORS.md`. \[Removed in this repository version to keep anonimity\]
 
 
