@@ -3,7 +3,7 @@ import numpy as np
 random.seed(42)
 np.random.seed(42)
 import sys, os
-# sys.path.append(os.path.expanduser(os.path.join("~", "maat_rl_intro")))
+sys.path.append(os.path.expanduser(os.path.join("~", "maat_rl_intro")))
 sys.path.append("/mnt/project/")
 import maat.world as world
 import maat.transport as transport
@@ -386,11 +386,11 @@ def make_env(rank, cfg):
             periods_per_time_step=cfg.env['periods_per_time_step'],
             transport_network_type=instantiate(cfg.env['transport_network_type']),
             transport_modes=instantiate(cfg.env['transport_modes']),
-            transport_pois_in_accessibility=instantiate(cfg.env['transport_pois_in_accessibility']),
-            fgt_parameters=instantiate(cfg.env['fgt_parameters']),
+            wb_parameters = instantiate(cfg.env['wb_parameters']),
             rl_reward_components=instantiate(cfg.env['rl_reward_components']),
             rl_actions=instantiate(cfg.env['rl_actions']),  
             use_gp_surrogate=cfg.env['use_gp_surrogate'],
+            config_name=cfg.wandb.name,
             rank=rank)
 
         _, _ = env.reset()

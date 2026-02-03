@@ -37,57 +37,49 @@ env:
 
   transport_modes:
     - _target_: hydra.utils.get_object
-      path: maat.transport.TransportMode.CAR
-    - _target_: hydra.utils.get_object
       path: maat.transport.TransportMode.BICYCLE
     - _target_: hydra.utils.get_object
       path: maat.transport.TransportMode.ON_FOOT
 
-  transport_pois_in_accessibility:     
-    FGT_gravity:
-      - "electricity_fgt"
-      - "hospitals_fgt"
-      - "doctors_fgt"
-      - "police_fgt"
-      - "emergency_services_fgt"
-      - "education_fgt"
-
-  fgt_parameters:
-      gravity:
-        z: 0.65
-        alpha: 1
+  wb_parameters:
+    QOL:
+      weights:
+        public_transportation: 0.1461988123080803
+        health: 0.1517917806543416
+        sports: 0.0702377624889665
+        cultural: 0.1387443363701299
+        green_space: 0.2109836622421156
+        public_spaces: 0.1903329393315785
+        education: 0.0917107066047863
 
   rl_reward_components:
     - _target_: maat.reward.RewardComponent
-      beta: -1.0
+      _convert_: partial
+      beta: 0.25
       name:
         _target_: hydra.utils.get_object
-        path: maat.reward.RewardComponentName.ImpactTransportDirectInfrastructure
-      scaling_alpha: 1e-8
+        path: maat.reward.RewardComponentName.WellbeingQualityOfLife
+      normalize_range: 
+        - 35 # 34.00966616636268
+        - 45 # 44.28789731600069
     - _target_: maat.reward.RewardComponent
-      beta: -1.0
-      name:
-        _target_: hydra.utils.get_object
-        path: maat.reward.RewardComponentName.ImpactTransportIndirectDelays
-      scaling_alpha: 1e-8
-    - _target_: maat.reward.RewardComponent
-      beta: -1.0
-      name:
-        _target_: hydra.utils.get_object
-        path: maat.reward.RewardComponentName.ImpactTransportIndirectNoTravel
-      scaling_alpha: 1e-8
-    - _target_: maat.reward.RewardComponent
-      beta: -1.0
+      _convert_: partial
+      beta: -0.9932
       name:
         _target_: hydra.utils.get_object
         path: maat.reward.RewardComponentName.ActionsDirectCost
-      scaling_alpha: 1e-8
+      normalize_range: 
+        - 0
+        - 4896446600
     - _target_: maat.reward.RewardComponent
-      beta: -1.0
+      _convert_: partial
+      beta: -0.0068
       name:
         _target_: hydra.utils.get_object
         path: maat.reward.RewardComponentName.ActionsMaintenanceCost
-      scaling_alpha: 1e-8
+      normalize_range:
+        - 0
+        - 33490475
 
   rl_actions:
     - _target_: hydra.utils.get_object
@@ -112,11 +104,11 @@ env:
 
 training:
   # Environment parameters
-  env_starting_index: 100
+  env_starting_index: 120
   env_total_number_environments: 10
   
   # Training parameters
-  total_timesteps: 2000
+  total_timesteps: 9000000
   
   # MaskablePPO parameters
   verbose: 2
@@ -135,7 +127,7 @@ training:
 
 wandb:
   entity: "maat_dtu"
-  project: "framework_eswa"
-  name: "economic_rf_2"
+  project: "rl_qol"
+  name: "qol_rf_3_IndreBy_0.25"
   config_log: true
   sync_tensorboard: true
